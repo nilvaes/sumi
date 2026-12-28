@@ -171,7 +171,8 @@ In the Vercel project → **Settings → Environment Variables**, add the same k
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` — a Supabase **secret** key (`sb_secret_…`), **required at
-  runtime** for the weekly `/api/sync` cron (server-only; never prefix it with `NEXT_PUBLIC_`)
+  runtime** for Settings → Delete account and the weekly `/api/sync` cron (server-only;
+  never prefix it with `NEXT_PUBLIC_`)
 - `NEXT_PUBLIC_SITE_URL` — your production URL; used as the OAuth / magic-link
   redirect origin in production
 - `ANILIST_API_URL` (optional)
