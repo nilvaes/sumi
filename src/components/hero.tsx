@@ -11,9 +11,10 @@ import {
   useSyncExternalStore,
   type TouchEvent,
 } from "react";
+import { AiringCountdown } from "@/components/airing-countdown";
 import type { HeroFieldsFragment } from "@/lib/anilist/gql/graphql";
 import { cn } from "@/lib/utils";
-import { formatCountdown, stripHtml } from "@/lib/utils/format";
+import { stripHtml } from "@/lib/utils/format";
 
 const ROTATE_MS = 7000;
 const SLIDE_MS = 420;
@@ -89,8 +90,14 @@ function HeroSlide({
             {slide.nextAiringEpisode && (
               <p className="flex items-center gap-2 text-sm text-text-muted">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-                Episode {slide.nextAiringEpisode.episode} in{" "}
-                {formatCountdown(slide.nextAiringEpisode.timeUntilAiring)}
+                <span>
+                  Episode {slide.nextAiringEpisode.episode}{" "}
+                  <AiringCountdown
+                    airingAt={slide.nextAiringEpisode.airingAt}
+                    prefix="in "
+                    aired="is out"
+                  />
+                </span>
               </p>
             )}
 

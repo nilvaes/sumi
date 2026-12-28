@@ -54,7 +54,7 @@ export function stripHtml(text?: string | null): string {
     .trim();
 }
 
-/** "Ep 5 in 2d 4h" style countdown from a timeUntilAiring (seconds). */
+/** "Ep 5 in 2d 4h" style countdown from the seconds left. */
 export function formatCountdown(seconds: number): string {
   const d = Math.floor(seconds / 86400);
   const h = Math.floor((seconds % 86400) / 3600);

@@ -78,18 +78,23 @@ export class AniListError extends Error {}
  * @param document  A TypedDocumentString produced by graphql-codegen.
  * @param variables Query variables (typed against the document).
  * @param revalidate Seconds to cache the response (default 1h). `0` skips the
- *   cache entirely — used by the sync scripts, which run outside Next.
+ *   cache entirely — used by the catalog sync.
+ * @param version Extra cache key part. A new value skips the entry cached so far
+ *   (see withCurrentEpisodes).
  */
 export async function anilistRequest<TResult, TVariables>(
   document: TypedDocumentString<TResult, TVariables>,
   variables?: TVariables,
   revalidate = 3600,
+  version?: number,
 ): Promise<TResult> {
   const body = JSON.stringify({ query: document.toString(), variables });
   if (revalidate <= 0) return executeRequest<TResult>(body);
 
   const key = createHash("sha256").update(body).digest("hex");
-  return unstable_cache(() => executeRequest<TResult>(body), ["anilist", key], {
+  const keyParts = ["anilist", key];
+  if (version) keyParts.push(String(version));
+  return unstable_cache(() => executeRequest<TResult>(body), keyParts, {
     revalidate,
     tags: ["anilist"],
   })();

@@ -128,23 +128,23 @@ export type MediaType =
   /** Asian comic */
   | 'MANGA';
 
-export type MediaCardFieldsFragment = { id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null };
+export type MediaCardFieldsFragment = { id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null };
 
-export type HeroFieldsFragment = { id: number, bannerImage: string | null, description: string | null, genres: Array<string | null> | null, format: MediaFormat | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null };
+export type HeroFieldsFragment = { id: number, bannerImage: string | null, description: string | null, genres: Array<string | null> | null, format: MediaFormat | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null };
 
 export type HomeQueryVariables = Exact<{
   heroStartedAfter: unknown;
 }>;
 
 
-export type HomeQuery = { featured: { media: Array<{ id: number, bannerImage: string | null, description: string | null, genres: Array<string | null> | null, format: MediaFormat | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null, airing: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null, trending: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null, upcoming: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null };
+export type HomeQuery = { featured: { media: Array<{ id: number, bannerImage: string | null, description: string | null, genres: Array<string | null> | null, format: MediaFormat | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null, airing: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null, trending: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null, upcoming: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null };
 
 export type AnimeDetailQueryVariables = Exact<{
   id: number;
 }>;
 
 
-export type AnimeDetailQuery = { Media: { id: number, description: string | null, bannerImage: string | null, format: MediaFormat | null, status: MediaStatus | null, episodes: number | null, duration: number | null, season: MediaSeason | null, seasonYear: number | null, averageScore: number | null, meanScore: number | null, popularity: number | null, favourites: number | null, genres: Array<string | null> | null, isAdult: boolean | null, title: { romaji: string | null, english: string | null, native: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, studios: { nodes: Array<{ id: number, name: string } | null> | null } | null, trailer: { id: string | null, site: string | null } | null, externalLinks: Array<{ id: number, url: string | null, site: string } | null> | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null, relations: { edges: Array<{ relationType: MediaRelation | null, node: { id: number, type: MediaType | null, isAdult: boolean | null, title: { romaji: string | null } | null, coverImage: { large: string | null } | null } | null } | null> | null } | null } | null };
+export type AnimeDetailQuery = { Media: { id: number, description: string | null, bannerImage: string | null, format: MediaFormat | null, status: MediaStatus | null, episodes: number | null, duration: number | null, season: MediaSeason | null, seasonYear: number | null, averageScore: number | null, meanScore: number | null, popularity: number | null, favourites: number | null, genres: Array<string | null> | null, isAdult: boolean | null, title: { romaji: string | null, english: string | null, native: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, studios: { nodes: Array<{ id: number, name: string } | null> | null } | null, trailer: { id: string | null, site: string | null } | null, externalLinks: Array<{ id: number, url: string | null, site: string } | null> | null, nextAiringEpisode: { episode: number, airingAt: number } | null, relations: { edges: Array<{ relationType: MediaRelation | null, node: { id: number, type: MediaType | null, isAdult: boolean | null, title: { romaji: string | null } | null, coverImage: { large: string | null } | null } | null } | null> | null } | null } | null };
 
 export type BrowseQueryVariables = Exact<{
   page?: number | null | undefined;
@@ -158,14 +158,14 @@ export type BrowseQueryVariables = Exact<{
 }>;
 
 
-export type BrowseQuery = { Page: { pageInfo: { hasNextPage: boolean | null, currentPage: number | null } | null, media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null };
+export type BrowseQuery = { Page: { pageInfo: { hasNextPage: boolean | null, currentPage: number | null } | null, media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null };
 
 export type GapFillQueryVariables = Exact<{
   page?: number | null | undefined;
 }>;
 
 
-export type GapFillQuery = { Page: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null };
+export type GapFillQuery = { Page: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null };
 
 export type ScheduleQueryVariables = Exact<{
   start: number;
@@ -181,7 +181,7 @@ export type MediaByIdsQueryVariables = Exact<{
 }>;
 
 
-export type MediaByIdsQuery = { Page: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null } | null> | null } | null };
+export type MediaByIdsQuery = { Page: { media: Array<{ id: number, format: MediaFormat | null, averageScore: number | null, seasonYear: number | null, genres: Array<string | null> | null, episodes: number | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number } | null } | null> | null } | null };
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -220,7 +220,6 @@ export const MediaCardFieldsFragmentDoc = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }
     `, {"fragmentName":"MediaCardFields"}) as unknown as TypedDocumentString<MediaCardFieldsFragment, unknown>;
@@ -242,7 +241,6 @@ export const HeroFieldsFragmentDoc = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }
     `, {"fragmentName":"HeroFields"}) as unknown as TypedDocumentString<HeroFieldsFragment, unknown>;
@@ -298,7 +296,6 @@ export const HomeDocument = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }
 fragment HeroFields on Media {
@@ -318,7 +315,6 @@ fragment HeroFields on Media {
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }`) as unknown as TypedDocumentString<HomeQuery, HomeQueryVariables>;
 export const AnimeDetailDocument = new TypedDocumentString(`
@@ -366,7 +362,6 @@ export const AnimeDetailDocument = new TypedDocumentString(`
     nextAiringEpisode {
       episode
       airingAt
-      timeUntilAiring
     }
     relations {
       edges {
@@ -427,7 +422,6 @@ export const BrowseDocument = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }`) as unknown as TypedDocumentString<BrowseQuery, BrowseQueryVariables>;
 export const GapFillDocument = new TypedDocumentString(`
@@ -456,7 +450,6 @@ export const GapFillDocument = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }`) as unknown as TypedDocumentString<GapFillQuery, GapFillQueryVariables>;
 export const ScheduleDocument = new TypedDocumentString(`
@@ -514,6 +507,5 @@ export const MediaByIdsDocument = new TypedDocumentString(`
   nextAiringEpisode {
     episode
     airingAt
-    timeUntilAiring
   }
 }`) as unknown as TypedDocumentString<MediaByIdsQuery, MediaByIdsQueryVariables>;

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { AniListUnavailable } from "@/components/anilist-unavailable";
+import { AiringCountdown } from "@/components/airing-countdown";
 import { AnimeDetailMedia } from "@/components/anime/anime-detail-media";
 import { RelationCard } from "@/components/relation-card";
 import { AniListError } from "@/lib/anilist/client";
 import { loadAnime } from "@/lib/anilist/load-anime";
 import {
-  formatCountdown,
   formatLabel,
   formatRelation,
   formatScore,
@@ -67,8 +67,12 @@ export async function AnimeDetailContent({ id }: { id: string }) {
         <div className="rounded-md border border-border bg-surface p-3 text-sm">
           <p className="text-text-muted">Next episode</p>
           <p className="text-text">
-            Ep {media.nextAiringEpisode.episode} in{" "}
-            {formatCountdown(media.nextAiringEpisode.timeUntilAiring)}
+            Ep {media.nextAiringEpisode.episode}{" "}
+            <AiringCountdown
+              airingAt={media.nextAiringEpisode.airingAt}
+              prefix="in "
+              aired="is out"
+            />
           </p>
         </div>
       )}

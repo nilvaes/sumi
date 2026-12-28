@@ -25,7 +25,6 @@ export const MediaCardFields = graphql(`
     nextAiringEpisode {
       episode
       airingAt
-      timeUntilAiring
     }
   }
 `);
@@ -48,7 +47,6 @@ export const HeroFields = graphql(`
     nextAiringEpisode {
       episode
       airingAt
-      timeUntilAiring
     }
   }
 `);
@@ -144,7 +142,6 @@ export const AnimeDetailQuery = graphql(`
       nextAiringEpisode {
         episode
         airingAt
-        timeUntilAiring
       }
       relations {
         edges {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AiringCountdown } from "@/components/airing-countdown";
 import { BookmarkRibbon } from "@/components/bookmarks/bookmark-ribbon";
-import { formatCountdown } from "@/lib/utils/format";
 
 /** Minimal shape an anime card needs; AniList fragments satisfy this structurally. */
 export type CardMedia = {
@@ -17,7 +17,6 @@ export type CardMedia = {
   nextAiringEpisode?: {
     episode: number;
     airingAt: number;
-    timeUntilAiring: number;
   } | null;
 };
 
@@ -60,7 +59,7 @@ export function AnimeCard({
               EP {next.episode}
             </span>
             <span className="text-text-muted">
-              {formatCountdown(next.timeUntilAiring)}
+              <AiringCountdown airingAt={next.airingAt} />
             </span>
           </div>
         )}

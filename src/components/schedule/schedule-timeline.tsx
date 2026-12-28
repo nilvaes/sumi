@@ -10,49 +10,11 @@ import {
   setMyShows,
   subscribeMyShows,
 } from "@/lib/schedule/my-shows-pref";
+import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 import { ScheduleEpisodeCard } from "./schedule-episode-card";
 
 type DayGroup = { key: string; date: Date; entries: ScheduleEntry[] };
-
-/**
- * A tiny module-level clock store. Read only on the client (server snapshot is
- * null) so server (UTC) and client (visitor's timezone) agree during hydration;
- * ticks once a minute so countdowns stay fresh.
- */
-const clock = (() => {
-  let now = Date.now();
-  let timer: ReturnType<typeof setInterval> | null = null;
-  const listeners = new Set<() => void>();
-  return {
-    subscribe(onChange: () => void) {
-      listeners.add(onChange);
-      if (timer === null) {
-        timer = setInterval(() => {
-          now = Date.now();
-          listeners.forEach((l) => l());
-        }, 60_000);
-      }
-      return () => {
-        listeners.delete(onChange);
-        if (listeners.size === 0 && timer !== null) {
-          clearInterval(timer);
-          timer = null;
-        }
-      };
-    },
-    getSnapshot: () => now,
-    getServerSnapshot: () => null,
-  };
-})();
-
-function useNow(): number | null {
-  return useSyncExternalStore(
-    clock.subscribe,
-    clock.getSnapshot,
-    clock.getServerSnapshot,
-  );
-}
 
 function dayKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
