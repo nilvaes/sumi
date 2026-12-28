@@ -133,7 +133,7 @@ export type MediaCardFieldsFragment = { id: number, format: MediaFormat | null, 
 export type HeroFieldsFragment = { id: number, bannerImage: string | null, description: string | null, genres: Array<string | null> | null, format: MediaFormat | null, title: { romaji: string | null, english: string | null } | null, coverImage: { extraLarge: string | null, color: string | null } | null, nextAiringEpisode: { episode: number, airingAt: number, timeUntilAiring: number } | null };
 
 export type HomeQueryVariables = Exact<{
-  heroYear: number;
+  heroStartedAfter: unknown;
 }>;
 
 
@@ -247,11 +247,11 @@ export const HeroFieldsFragmentDoc = new TypedDocumentString(`
 }
     `, {"fragmentName":"HeroFields"}) as unknown as TypedDocumentString<HeroFieldsFragment, unknown>;
 export const HomeDocument = new TypedDocumentString(`
-    query Home($heroYear: Int!) {
-  featured: Page(page: 1, perPage: 8) {
+    query Home($heroStartedAfter: FuzzyDateInt!) {
+  featured: Page(page: 1, perPage: 20) {
     media(
       status: RELEASING
-      seasonYear: $heroYear
+      startDate_greater: $heroStartedAfter
       sort: POPULARITY_DESC
       type: ANIME
       isAdult: false

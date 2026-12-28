@@ -1,4 +1,5 @@
 import { anilistRequest } from "./client";
+import { heroStartedAfter } from "./hero";
 import {
   AnimeDetailQuery,
   BrowseQuery,
@@ -11,13 +12,8 @@ import type { SearchAnime } from "@/lib/supabase/search";
 
 const HOUR = 3600;
 
-/** Current calendar year — hero only shows this season year's cours. */
-export function currentSeasonYear() {
-  return new Date().getFullYear();
-}
-
 export function getHome() {
-  return anilistRequest(HomeQuery, { heroYear: currentSeasonYear() }, 3 * HOUR);
+  return anilistRequest(HomeQuery, { heroStartedAfter: heroStartedAfter() }, 3 * HOUR);
 }
 
 export function getAnimeDetail(id: number) {

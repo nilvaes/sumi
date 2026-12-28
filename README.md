@@ -13,7 +13,7 @@ Full product plan: [`docs/project-brief.md`](prob not gonna deploy it.)
 
 ## Features (Phase 1)
 
-- **Home** — hero carousel (8 popular new cours this year), Airing / Trending / Upcoming rows
+- **Home** — hero carousel (8 popular shows that started in the last six months), Airing / Trending / Upcoming rows
 - **Browse** — genre, format, status, season, year, sort + infinite scroll
 - **Search** — partial/fuzzy title match (type `daemon` → *Daemons of the Shadow Realm*)
 - **Schedule** — next 7 days, local time, episode countdowns

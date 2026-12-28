@@ -21,6 +21,7 @@ const SWIPE_INTENT_PX = 16;
 
 /** Below this many slides with a banner, slides without one are shown too. */
 const MIN_BANNER_SLIDES = 3;
+const MAX_SLIDES = 8;
 
 /**
  * How a slide's banner loads: the first slide is preloaded, slides next to the
@@ -159,7 +160,9 @@ export function Hero({
   const withBanner = all.filter((m) => m.bannerImage);
   // A slide without a banner is just a flat colour, so skip those when there
   // are enough with one.
-  const slides = withBanner.length >= MIN_BANNER_SLIDES ? withBanner : all;
+  const slides = (
+    withBanner.length >= MIN_BANNER_SLIDES ? withBanner : all
+  ).slice(0, MAX_SLIDES);
   const count = slides.length;
   const loop = count > 1;
   const trackSlides = loop
