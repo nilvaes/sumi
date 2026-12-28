@@ -1,6 +1,8 @@
 name: Weekly AniList gap-fill
 
-# Upserts missing newest anime into the Supabase search index (bounded top-up).
+# Backup for the Vercel cron at /api/sync, which does the same top-up every Monday.
+# GitHub disables this schedule after 60 days without commits, so don't rely on it.
+# Running both is harmless: the second run finds nothing new.
 # Full catalog refresh from anime-offline-database is manual: npm run sync
 # Run on a schedule and via the Actions tab (Run workflow).
 on:

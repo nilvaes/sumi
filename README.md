@@ -45,7 +45,7 @@ Browser
   └─ /api/search → Supabase (trigram index)
                         ▲
                         │ npm run sync (manual — offline dataset bulk load)
-                        │ npm run sync:gaps (weekly AniList top-up, CI)
+                        │ /api/sync (weekly AniList top-up, Vercel cron)
               anime-offline-database (ODbL) + newest AniList ids
 ```
 
@@ -59,8 +59,8 @@ Browser
   `scripts/sync-anime.ts` downloads the
   [anime-offline-database](https://github.com/manami-project/anime-offline-database)
   release and upserts ~20k titles (with AniList IDs) into Postgres — run
-  **manually** when you want a full refresh. `scripts/sync-anilist-gaps.ts` runs
-  **weekly** (GitHub Action): it adds every anime newer than the newest one stored
+  **manually** when you want a full refresh. `src/lib/sync/gaps.ts` runs
+  **weekly** (Vercel cron): it adds every anime newer than the newest one stored
   (so nothing is skipped even after a long pause) and re-checks entries still
   missing a year — ~3 API calls/week.
   Hybrid search still falls back to live AniList when the index misses a query.
@@ -136,7 +136,7 @@ npm run dev    # http://localhost:3000
 | `npm run build` | Production build |
 | `npm run start` | Serve production build |
 | `npm run sync` | Full search index refresh from offline dataset (manual) |
-| `npm run sync:gaps` | Upsert missing newest anime from AniList (weekly in CI) |
+| `npm run sync:gaps` | Upsert missing newest anime from AniList (runs weekly on Vercel) |
 | `npm run codegen` | Regenerate typed GraphQL after editing `queries.ts` |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
@@ -170,15 +170,15 @@ In the Vercel project → **Settings → Environment Variables**, add the same k
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` — **required at runtime** for Settings → Delete account
-  (server-only; never prefix it with `NEXT_PUBLIC_`)
+- `SUPABASE_SERVICE_ROLE_KEY` — a Supabase **secret** key (`sb_secret_…`), **required at
+  runtime** for the weekly `/api/sync` cron (server-only; never prefix it with `NEXT_PUBLIC_`)
 - `NEXT_PUBLIC_SITE_URL` — your production URL; used as the OAuth / magic-link
   redirect origin in production
 - `ANILIST_API_URL` (optional)
 - `CRON_SECRET` — any long random string (e.g. `openssl rand -hex 32`). Vercel sends
   it to the daily `/api/keepalive` cron (`vercel.json`), which pings Supabase so the
-  free-tier project doesn't pause after a week of inactivity. Without it the cron
-  route returns 401 and does nothing.
+  free-tier project doesn't pause after a week of inactivity, and to the weekly
+  `/api/sync` cron. Without it both routes return 401 and do nothing.
 
 Apply to **Production** (and Preview if you want PR previews to work with search).
 
@@ -214,15 +214,19 @@ Sumi is deployed on Vercel's serverless platform. A few things worth knowing:
 
 ## Automated weekly gap-fill
 
-Newest anime are topped up by a scheduled GitHub Action
-([`.github/workflows/sync.yml`](.github/workflows/sync.yml)) that runs
-`npm run sync:gaps:ci` every Monday (and on-demand via **Run workflow**).
+Newest anime are topped up every Monday by a Vercel cron (`vercel.json`) that calls
+`/api/sync`. It needs `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel. To
+run it now: Vercel → project → **Schedules → Cron Jobs → Run**.
+
+A GitHub Action ([`.github/workflows/sync.yml`](.github/workflows/sync.yml)) does the
+same as a backup and on demand (**Run workflow**). GitHub turns its schedule off after
+60 days without commits, which is why it isn't the main one.
 
 The full offline-dataset refresh (`npm run sync`) is **manual** — run locally
 when you want titles/synonyms refreshed from manami. Both scripts accept
 `-- --dry-run` to report what they would change without writing anything.
 
-Set these as **GitHub repository secrets**
+For the backup, set these as **GitHub repository secrets**
 (Settings → Secrets and variables → Actions → New repository secret):
 
 | Secret | Value |
@@ -230,8 +234,8 @@ Set these as **GitHub repository secrets**
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | A Supabase **secret** key (`sb_secret_…`; server-only) |
 
-The service-role key lives only in GitHub's encrypted secrets and is never
-committed. To run gap-fill manually, open **Actions** → **Weekly AniList gap-fill**
+The secret key lives only in Vercel's and GitHub's encrypted settings and is never
+committed. To run the backup manually, open **Actions** → **Weekly AniList gap-fill**
 → **Run workflow**, or run `npm run sync:gaps` locally.
 
 ## Roadmap
