@@ -1,4 +1,6 @@
 import { anilistRequest } from "./client";
+import { withCurrentEpisodes } from "./fresh-episodes";
+import { heroStartedAfter } from "./hero";
 import {
   AnimeDetailQuery,
   BrowseQuery,
@@ -11,17 +13,26 @@ import type { SearchAnime } from "@/lib/supabase/search";
 
 const HOUR = 3600;
 
-/** Current calendar year — hero only shows this season year's cours. */
-export function currentSeasonYear() {
-  return new Date().getFullYear();
-}
+type WithNextEpisode = { nextAiringEpisode?: { airingAt: number } | null } | null;
+
+const airingAt = (m: WithNextEpisode | undefined) => m?.nextAiringEpisode?.airingAt;
 
 export function getHome() {
-  return anilistRequest(HomeQuery, { heroYear: currentSeasonYear() }, 3 * HOUR);
+  const variables = { heroStartedAfter: heroStartedAfter() };
+  return withCurrentEpisodes(
+    (version) => anilistRequest(HomeQuery, variables, 3 * HOUR, version),
+    (d) =>
+      [d.featured, d.airing, d.trending, d.upcoming].flatMap((row) =>
+        (row?.media ?? []).map(airingAt),
+      ),
+  );
 }
 
 export function getAnimeDetail(id: number) {
-  return anilistRequest(AnimeDetailQuery, { id }, 24 * HOUR);
+  return withCurrentEpisodes(
+    (version) => anilistRequest(AnimeDetailQuery, { id }, 24 * HOUR, version),
+    (d) => [airingAt(d.Media)],
+  );
 }
 
 export function getBrowse(filters: BrowseFilters, page = 1) {
@@ -67,7 +78,12 @@ export async function getMediaByIds(ids: number[]) {
   }
 
   const pages = await Promise.all(
-    chunks.map((chunk) => anilistRequest(MediaByIdsQuery, { ids: chunk }, HOUR)),
+    chunks.map((ids) =>
+      withCurrentEpisodes(
+        (version) => anilistRequest(MediaByIdsQuery, { ids }, HOUR, version),
+        (d) => (d.Page?.media ?? []).map(airingAt),
+      ),
+    ),
   );
   return pages.flatMap((p) => p.Page?.media ?? []);
 }

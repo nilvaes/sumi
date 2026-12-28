@@ -25,7 +25,6 @@ export const MediaCardFields = graphql(`
     nextAiringEpisode {
       episode
       airingAt
-      timeUntilAiring
     }
   }
 `);
@@ -48,21 +47,21 @@ export const HeroFields = graphql(`
     nextAiringEpisode {
       episode
       airingAt
-      timeUntilAiring
     }
   }
 `);
 
 /*
-  Hero spotlight: top 8 by popularity among airing shows from the current season
-  year only (no fixed score floor — "good" = makes the popular cut for new cours).
+  Hero spotlight: the most popular airing shows that started recently (see
+  heroStartedAfter; no fixed score floor — "good" = makes the popular cut for new
+  cours). Fetches more than the hero shows because some have no banner image.
 */
 export const HomeQuery = graphql(`
-  query Home($heroYear: Int!) {
-    featured: Page(page: 1, perPage: 8) {
+  query Home($heroStartedAfter: FuzzyDateInt!) {
+    featured: Page(page: 1, perPage: 20) {
       media(
         status: RELEASING
-        seasonYear: $heroYear
+        startDate_greater: $heroStartedAfter
         sort: POPULARITY_DESC
         type: ANIME
         isAdult: false
@@ -143,7 +142,6 @@ export const AnimeDetailQuery = graphql(`
       nextAiringEpisode {
         episode
         airingAt
-        timeUntilAiring
       }
       relations {
         edges {

@@ -1,5 +1,5 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { isCronRequest } from "@/lib/cron-auth";
 import { supabase } from "@/lib/supabase/client";
 
 /**
@@ -10,13 +10,10 @@ import { supabase } from "@/lib/supabase/client";
  * workflows after 60 days without commits — which is exactly how the project
  * ended up paused. Vercel crons don't expire, so this pings the database daily.
  *
- * Vercel sends `Authorization: Bearer <CRON_SECRET>` when CRON_SECRET is set in
- * the project's env vars. Without a configured secret the route refuses to run,
- * so it can't be used as a free way to hammer the database.
+ * Requires CRON_SECRET, so it can't be used as a free way to hammer the database.
  */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || !isAuthorized(request.headers.get("authorization"), secret)) {
+  if (!isCronRequest(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -26,10 +23,4 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: false }, { status: 502 });
   }
   return NextResponse.json({ ok: true, at: new Date().toISOString() });
-}
-
-function isAuthorized(header: string | null, secret: string) {
-  const expected = Buffer.from(`Bearer ${secret}`);
-  const actual = Buffer.from(header ?? "");
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
 }

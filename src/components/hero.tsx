@@ -11,9 +11,10 @@ import {
   useSyncExternalStore,
   type TouchEvent,
 } from "react";
+import { AiringCountdown } from "@/components/airing-countdown";
 import type { HeroFieldsFragment } from "@/lib/anilist/gql/graphql";
 import { cn } from "@/lib/utils";
-import { formatCountdown, stripHtml } from "@/lib/utils/format";
+import { stripHtml } from "@/lib/utils/format";
 
 const ROTATE_MS = 7000;
 const SLIDE_MS = 420;
@@ -21,6 +22,7 @@ const SWIPE_INTENT_PX = 16;
 
 /** Below this many slides with a banner, slides without one are shown too. */
 const MIN_BANNER_SLIDES = 3;
+const MAX_SLIDES = 8;
 
 /**
  * How a slide's banner loads: the first slide is preloaded, slides next to the
@@ -88,8 +90,14 @@ function HeroSlide({
             {slide.nextAiringEpisode && (
               <p className="flex items-center gap-2 text-sm text-text-muted">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-                Episode {slide.nextAiringEpisode.episode} in{" "}
-                {formatCountdown(slide.nextAiringEpisode.timeUntilAiring)}
+                <span>
+                  Episode {slide.nextAiringEpisode.episode}{" "}
+                  <AiringCountdown
+                    airingAt={slide.nextAiringEpisode.airingAt}
+                    prefix="in "
+                    aired="is out"
+                  />
+                </span>
               </p>
             )}
 
@@ -159,7 +167,9 @@ export function Hero({
   const withBanner = all.filter((m) => m.bannerImage);
   // A slide without a banner is just a flat colour, so skip those when there
   // are enough with one.
-  const slides = withBanner.length >= MIN_BANNER_SLIDES ? withBanner : all;
+  const slides = (
+    withBanner.length >= MIN_BANNER_SLIDES ? withBanner : all
+  ).slice(0, MAX_SLIDES);
   const count = slides.length;
   const loop = count > 1;
   const trackSlides = loop
