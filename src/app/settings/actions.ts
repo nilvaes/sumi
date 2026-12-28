@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export async function deleteAccount(formData: FormData) {
@@ -18,18 +17,12 @@ export async function deleteAccount(formData: FormData) {
 
   if (!user) redirect("/login?next=/settings");
 
-  let failed = false;
-  try {
-    const { error } = await getSupabaseAdmin().auth.admin.deleteUser(user.id);
-    if (error) {
-      console.error("[settings] deleteUser failed:", error.message);
-      failed = true;
-    }
-  } catch (err) {
-    console.error("[settings] deleteUser failed:", err instanceof Error ? err.message : err);
-    failed = true;
+  // Deletes the signed-in user's own row; the database takes the id from the session.
+  const { error } = await supabase.rpc("delete_own_account");
+  if (error) {
+    console.error("[settings] delete_own_account failed:", error.code, error.message);
+    redirect("/settings?error=delete");
   }
-  if (failed) redirect("/settings?error=delete");
 
   // The user no longer exists, so only clear the local session cookies
   // (a global sign-out would call Auth with a token for a deleted user).
