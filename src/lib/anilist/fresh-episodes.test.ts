@@ -51,4 +51,20 @@ describe("withCurrentEpisodes", () => {
     );
     expect(data.next).toBe(NOW - 5);
   });
+
+  it("doesn't keep the page waiting when the refetch hangs", async () => {
+    vi.useFakeTimers();
+    try {
+      const pending = withCurrentEpisodes(
+        (v?: number) =>
+          v ? new Promise<{ next: number }>(() => {}) : Promise.resolve({ next: NOW - 5 }),
+        times,
+        NOW * 1000,
+      );
+      await vi.advanceTimersByTimeAsync(2500);
+      expect((await pending).next).toBe(NOW - 5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
