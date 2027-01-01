@@ -7,10 +7,10 @@ import { runGapSync } from "@/lib/sync/gaps";
 export const maxDuration = 300;
 
 /**
- * Weekly catalog top-up, called by Vercel Cron (see vercel.json).
+ * Weekly catalog top-up, called by a Vercel Schedule (see vercel.json).
  *
  * This used to run only as a GitHub Action, but GitHub disables scheduled
- * workflows after 60 days without commits. Vercel crons don't expire.
+ * workflows after 60 days without commits. Vercel Schedules don't expire.
  *
  * Needs CRON_SECRET and SUPABASE_SERVICE_ROLE_KEY. Safe to run more than once.
  */

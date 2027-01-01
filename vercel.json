@@ -1,8 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
-  "crons": [
-    { "path": "/api/keepalive", "schedule": "0 5 * * *" },
-    { "path": "/api/sync", "schedule": "0 6 * * 1" }
-  ]
+  "schedules": {
+    "keepalive": {
+      "schedule": "0 5 * * *",
+      "path": "/api/keepalive",
+      "requestMethod": "GET"
+    },
+    "weekly-sync": {
+      "schedule": "0 6 * * 1",
+      "path": "/api/sync",
+      "requestMethod": "GET"
+    }
+  }
 }

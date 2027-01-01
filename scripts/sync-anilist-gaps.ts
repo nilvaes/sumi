@@ -1,6 +1,6 @@
 /**
- * Runs the weekly AniList top-up by hand (production runs it from the Vercel cron
- * at /api/sync). See src/lib/sync/gaps.ts for what it does.
+ * Runs the weekly AniList top-up by hand (production runs it from the Vercel
+ * Schedule at /api/sync). See src/lib/sync/gaps.ts for what it does.
  *
  *   npm run sync:gaps              apply changes
  *   npm run sync:gaps -- --dry-run report what would change, write nothing

@@ -1,6 +1,6 @@
 name: Weekly AniList gap-fill
 
-# Backup for the Vercel cron at /api/sync, which does the same top-up every Monday.
+# Backup for the Vercel Schedule at /api/sync, which does the same top-up every Monday.
 # GitHub disables this schedule after 60 days without commits, so don't rely on it.
 # Running both is harmless: the second run finds nothing new.
 # Full catalog refresh from anime-offline-database is manual: npm run sync

@@ -49,8 +49,8 @@ export type GapSyncResult = { requests: number; added: number };
  *    they get their year, format, titles and cover once AniList has them.
  *    Ids AniList no longer returns as non-adult anime are removed from search.
  *
- * Typical cost: ~3 AniList requests per run. Used by the weekly Vercel cron
- * (/api/sync) and by `npm run sync:gaps`.
+ * Typical cost: ~3 AniList requests per run. Used by the weekly Vercel
+ * Schedule (/api/sync) and by `npm run sync:gaps`.
  *
  * @param db Client that can write to `anime` (a dry run only reads).
  */

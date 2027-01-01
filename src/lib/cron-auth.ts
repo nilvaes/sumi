@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 /**
- * True when the request comes from Vercel Cron (see vercel.json).
+ * True when the request comes from a Vercel Schedule (see vercel.json).
  *
  * Vercel sends `Authorization: Bearer <CRON_SECRET>` when CRON_SECRET is set in
  * the project's env vars. Without a configured secret nothing is authorized.
