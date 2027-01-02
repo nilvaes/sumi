@@ -45,7 +45,7 @@ Browser
   └─ /api/search → Supabase (trigram index)
                         ▲
                         │ npm run sync (manual — offline dataset bulk load)
-                        │ /api/sync (weekly AniList top-up, Vercel cron)
+                        │ /api/sync (weekly AniList top-up, Vercel Schedule)
               anime-offline-database (ODbL) + newest AniList ids
 ```
 
@@ -60,7 +60,7 @@ Browser
   [anime-offline-database](https://github.com/manami-project/anime-offline-database)
   release and upserts ~20k titles (with AniList IDs) into Postgres — run
   **manually** when you want a full refresh. `src/lib/sync/gaps.ts` runs
-  **weekly** (Vercel cron): it adds every anime newer than the newest one stored
+  **weekly** (Vercel Schedule): it adds every anime newer than the newest one stored
   (so nothing is skipped even after a long pause) and re-checks entries still
   missing a year — ~3 API calls/week.
   Hybrid search still falls back to live AniList when the index misses a query.
@@ -171,15 +171,15 @@ In the Vercel project → **Settings → Environment Variables**, add the same k
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` — a Supabase **secret** key (`sb_secret_…`), **required at
-  runtime** for Settings → Delete account and the weekly `/api/sync` cron (server-only;
+  runtime** for Settings → Delete account and the weekly `/api/sync` schedule (server-only;
   never prefix it with `NEXT_PUBLIC_`)
 - `NEXT_PUBLIC_SITE_URL` — your production URL; used as the OAuth / magic-link
   redirect origin in production
 - `ANILIST_API_URL` (optional)
 - `CRON_SECRET` — any long random string (e.g. `openssl rand -hex 32`). Vercel sends
-  it to the daily `/api/keepalive` cron (`vercel.json`), which pings Supabase so the
+  it to the daily `/api/keepalive` schedule (`vercel.json`), which pings Supabase so the
   free-tier project doesn't pause after a week of inactivity, and to the weekly
-  `/api/sync` cron. Without it both routes return 401 and do nothing.
+  `/api/sync` schedule. Without it both routes return 401 and do nothing.
 
 Apply to **Production** (and Preview if you want PR previews to work with search).
 
@@ -215,9 +215,10 @@ Sumi is deployed on Vercel's serverless platform. A few things worth knowing:
 
 ## Automated weekly gap-fill
 
-Newest anime are topped up every Monday by a Vercel cron (`vercel.json`) that calls
+Newest anime are topped up every Monday by a Vercel Schedule (`vercel.json`) that calls
 `/api/sync`. It needs `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel. To
-run it now: Vercel → project → **Schedules → Cron Jobs → Run**.
+run it now or see past runs: Vercel → project → **Observability → Schedules →
+weekly-sync** (**Run Schedule**).
 
 A GitHub Action ([`.github/workflows/sync.yml`](.github/workflows/sync.yml)) does the
 same as a backup and on demand (**Run workflow**). GitHub turns its schedule off after

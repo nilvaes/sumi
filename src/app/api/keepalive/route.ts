@@ -3,12 +3,12 @@ import { isCronRequest } from "@/lib/cron-auth";
 import { supabase } from "@/lib/supabase/client";
 
 /**
- * Daily keep-alive, called by Vercel Cron (see vercel.json).
+ * Daily keep-alive, called by a Vercel Schedule (see vercel.json).
  *
  * Supabase pauses free-tier projects after ~7 days without database activity.
  * The weekly GitHub Action used to cover this, but GitHub disables scheduled
  * workflows after 60 days without commits — which is exactly how the project
- * ended up paused. Vercel crons don't expire, so this pings the database daily.
+ * ended up paused. Vercel Schedules don't expire, so this pings the database daily.
  *
  * Requires CRON_SECRET, so it can't be used as a free way to hammer the database.
  */

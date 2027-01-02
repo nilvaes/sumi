@@ -11,7 +11,7 @@ let client: SupabaseClient | null = null;
  * Created lazily so a missing key fails only the code path that needs it (with a
  * clear message) instead of crashing every module that imports this file.
  * `SUPABASE_SERVICE_ROLE_KEY` must be set in the Vercel runtime environment for
- * "Delete account" and the /api/sync cron to work.
+ * "Delete account" and the /api/sync schedule to work.
  */
 export function getSupabaseAdmin(): SupabaseClient {
   if (client) return client;
